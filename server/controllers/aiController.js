@@ -4,7 +4,9 @@ import { clerkClient } from "@clerk/express";
 import axios from "axios";
 import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
-import { PDFParse } from "pdf-parse";
+import pdf from 'pdf-parse/lib/pdf-parse.js';
+
+
 
 const AI = new OpenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -226,12 +228,8 @@ export const resumeReview = async (req, res) => {
             });
         }
 
-        // NEW v2 PDFParse usage
         const buffer = fs.readFileSync(resume.path);
-        const parser = new PDFParse({ data: buffer });
-
-        const pdfData = await parser.getText();
-        await parser.destroy();
+        const pdfData = await pdf(buffer);
 
         const prompt = `Review the following resume and provide constructive feedback:\n\n${pdfData.text}`;
 

@@ -1,6 +1,4 @@
-import React, { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { useAuth } from '@clerk/clerk-react'
 import {Toaster} from 'react-hot-toast'
 
 // Pages
@@ -10,7 +8,7 @@ import Community from './pages/Community.jsx'
 import Layout from './pages/Layout.jsx'
 import WriteArticle from './pages/WriteArticle.jsx'
 import BlogTitles from './pages/BlogTitles.jsx'
-import GenerateImages from './pages/GenerateImages.jsx'
+import GenerateImages from './pages/Generateimages.jsx'
 import RemoveBackground from './pages/RemoveBackground.jsx'
 import RemoveObject from './pages/RemoveObject.jsx'
 import ReviewResume from './pages/ReviewResume.jsx'

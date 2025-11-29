@@ -20,7 +20,6 @@ const App = () => {
       <Toaster />
       <Routes>
         <Route path="/" element={<Home />} />
-
         <Route path="/ai" element={<Layout />}>
           <Route index element={<Dashboard />} />
           <Route path="community" element={<Community />} />

@@ -17,7 +17,7 @@ app.use(clerkMiddleware())
 
 app.get('/', (req, res) => res.send('Server is Live!'));
 
-app.use(requireAuth())
+app.use(requireAuth()) //protect route only authorized user can access the route
 
 app.use('/api/ai',aiRouter)
 app.use('/api/user',userRouter)

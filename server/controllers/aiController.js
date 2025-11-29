@@ -11,7 +11,7 @@ import pdf from 'pdf-parse/lib/pdf-parse.js';
 const AI = new OpenAI({
     apiKey: process.env.GEMINI_API_KEY,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
-});
+}); 
 
 export const generateArticle = async (req, res) => {
     try {
@@ -164,7 +164,7 @@ export const removeImageBackground = async (req, res) => {
         });
 
         await sql`
-            INSERT INTO creations (user_id, prompt, content, type)
+            INSERT INTO creations (user_id, prompt, content, type)  
             VALUES (${userId}, 'Remove background from image', ${secure_url}, 'image')
         `;
 

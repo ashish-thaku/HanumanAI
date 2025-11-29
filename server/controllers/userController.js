@@ -17,7 +17,7 @@ export const getUserCreations = async (req, res)=>{
 export const getPublishedCreations = async (req, res)=>{
     try {
         
-        const creations = await sql`
+        const creations = await sql`    
         SELECT * FROM creations WHERE publish = true ORDER BY 
         created_at DESC`;
         res.json({success:true, creations});
@@ -30,7 +30,7 @@ export const getPublishedCreations = async (req, res)=>{
 export const toggleLikeCreations = async (req, res) => {
     try {
         const { userId } = req.auth();
-        const { id } = req.body;
+        const { id } = req.body; //image id
 
         const [creation] = await sql`SELECT * FROM creations WHERE id = ${id}`;
 
@@ -38,7 +38,7 @@ export const toggleLikeCreations = async (req, res) => {
             return res.json({ success: false, message: "Creation not found" });
         }
 
-        const currentLikes = creation.likes || [];
+        const currentLikes = creation.likes || []; //If the row has no likes → use empty array [].
         const userIdStr = userId.toString();
 
         let updatedLikes;

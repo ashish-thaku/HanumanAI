@@ -2,11 +2,7 @@ import React, { use } from "react";
 import { assets } from "../assets/assets";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import {
-  useClerk,
-  UserButton,
-  useUser,
-} from "@clerk/clerk-react";
+import {useClerk, UserButton, useUser}from "@clerk/clerk-react";
 
 const Navbar = () => {
   const navigate = useNavigate();
